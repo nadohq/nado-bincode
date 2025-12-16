@@ -1,128 +1,104 @@
-Due to a doxxing incident bincode development has officially ceased and will not resume. Version 1.3.3 is considered a complete version of bincode that is not in need of any updates. Updates will only be pushed to the in the unlikely event of CVEs. Do not contact us for any other reason.
+# Bincode is now unmaintained
 
-To those of you who bothered doxxing us. Go touch grass and maybe for once consider your actions have consequences for real people.
+Due to a doxxing and harassment incident, development on bincode has ceased. No
+further releases will be published on crates.io.
 
-Fuck off and worst regards,
-The Bincode Team
+As crates.io, unlike many other language-attached package management solutions,
+lacks the ability to mark a project as archive or remove the last maintainer,
+this final release is being published containing only this README, as well as a
+lib.rs containing only a compiler error, to inform potential users of the
+maintenance status of this crate.
 
+If you were considering using bincode for a new project or are looking to an
+alternative to migrate to, you are encouraged to consider some the following
+alternatives, as well as the many other great serialization format crates
+available in the rust ecosystem:
 
+- [wincode](https://crates.io/crates/wincode)
 
-# Original readme continues below
+  Bincode-compatible alternative
 
-#Bincode
+- [postcard](https://crates.io/crates/postcard)
 
-<img align="right" src="./logo.svg" />
+  Similar in spirit and structure to bincode, but a bit differently flavored
 
-[![CI](https://github.com/bincode-org/bincode/workflows/CI/badge.svg)](https://github.com/bincode-org/bincode/actions)
-[![](https://img.shields.io/crates/v/bincode.svg)](https://crates.io/crates/bincode)
-[![](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-<!-- [![](https://img.shields.io/badge/bincode-rustc_1.41.1+-lightgray.svg)](https://blog.rust-lang.org/2020/02/27/Rust-1.41.1.html) -->
-[![Matrix](https://img.shields.io/matrix/bincode:matrix.org?label=Matrix%20Chat)](https://matrix.to/#/#bincode:matrix.org)
+- [rkyv](https://crates.io/crates/rkyv)
 
-A compact encoder / decoder pair that uses a binary zero-fluff encoding scheme.
-The size of the encoded object will be the same or smaller than the size that
-the object takes up in memory in a running Rust program.
+  Zero copy deserialization, honestly the best option for many of the usecases
+  that bincode was intended for, like serializing transient data for
+  intra-program message passing.
 
-In addition to exposing two simple functions
-(one that encodes to `Vec<u8>`, and one that decodes from `&[u8]`),
-binary-encode exposes a Reader/Writer API that makes it work
-perfectly with other stream-based APIs such as Rust files, network streams,
-and the [flate2-rs](https://github.com/rust-lang/flate2-rs) compression
-library.
+# What the community can do better
 
-## Usage Manifesto
+Several tooling factors have lead to bincode's maintenance status being a bigger
+issue than it needs to be, including:
 
-The bincode developers do not endorse or support: the gas and oil industry, gambling, the military industrial complex, or any usage of AI. This means we will not accept any contributions coming from or related to these fields. This includes both PRs and filed issues. If you fall in one of these categories; do better.
+- crates.io not having functionality for marking a package unmaintained or a
+  process for the crates.io maintainers to transfer ownership of an abandoned
+  package to a prospective maintainer
 
-Additionally, if any contribution you make makes use of generative AI, be it in code or PR/issue descriptions, you will be immediately banned from this organization.
+  In many other programming language communities such as haskell and hackage, or
+  python and pypi, when the last maintainer of a critical crate just walks away,
+  there often an in-band status that identifies that package as having no active
+  maintainers, and usually at least _some_ policy in place for the package
+  collection maintainers to intervene and transfer ownership of such a package,
+  allowing the community to assign a new maintainer to the existing package,
+  automatically pointing the rest of the ecosystem to the new sources with no
+  intervention required on the consumers part.
 
-## [API Documentation](https://docs.rs/bincode/)
+  crates.io not having any such functionality or processes creates a pretty
+  massive pain point when the last maintainer does walk away, placing the burden
+  on _them_, very often an already burnt out volunteer, to select a new
+  maintainer. If the existing maintainer does not do this, the only current way
+  to continue maintenance of the package is to create a differently-named fork,
+  and then go through the massive hassle of not only convincing the entire
+  ecosystem to use it, but to settle in on one community preferred fork. This
+  creates avoidable tension when maintainers _do_ just walk away, with community
+  members being scared to make the fork themselves, both out of fear of the
+  amount of work getting the community to adopt it entails, and out of fear of
+  making the inevitable fork-fight worse by adding another contestant.
 
-## Bincode in the Wild
+- crates.io not having visibility for its internal source control
 
-* [google/tarpc](https://github.com/google/tarpc): Bincode is used to serialize and deserialize networked RPC messages.
-* [servo/webrender](https://github.com/servo/webrender): Bincode records WebRender API calls for record/replay-style graphics debugging.
-* [servo/ipc-channel](https://github.com/servo/ipc-channel): IPC-Channel uses Bincode to send structs between processes using a channel-like API.
-* [ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide): zoxide uses Bincode to store a database of directories and their access frequencies on disk.
+  Much of the drama that resulted in the doxxing and harassment was centered
+  around the git history being rewritten when the repository was blanked out on
+  github and moved to sourcehut. While this is a legitimate cause for some level
+  of concern that merits at least asking a question, it is disappointing that
+  the community is focusing on it so much when virtually none of the users of
+  bincode are pulling from the git version anyway, with almost all of the users
+  using the crates.io release. While the existing bincode releases are tied to
+  the previous history through the git commit reference cargo release's
+  `.cargo_vcs_info.json`, the cargo releases, which represent the canonical
+  version of bincode, are not fundamentally tied to the git repository at all,
+  and there has been a lot of worrying about _the wrong supply chain_.
 
-## Example
+  We have faced many questions like "if the github is deleted, where can users
+  make sure they are getting the old version of the source code" that are
+  answered with "there haven't been any crates.io releases since the migration
+  and history rewrite, just bring in an old version with cargo and you'll have
+  it".
 
-```rust
-use bincode::{config, Decode, Encode};
+  This could have been potentially avoided if crates.io and cargo provided
+  better visibility into their internal source control used for packing crates.
+  At the very least, a link to the source code browser on docs.rs from the
+  crates.io page for a given release could have made more users aware of the
+  fact that crates.io/cargo provide such internal source control, and a full on
+  source code viewer, or even better a version comparison tool, integrated into
+  crates.io would have made things a _lot_ more manageable while there were
+  still such questions flying around.
 
-#[derive(Encode, Decode, PartialEq, Debug)]
-struct Entity {
-    x: f32,
-    y: f32,
-}
+- crates.io metadata is not editable without performing a release
 
-#[derive(Encode, Decode, PartialEq, Debug)]
-struct World(Vec<Entity>);
+  Much of this could have been avoided if the crates.io metadata was
+  independently editable and included a contact information field (ideally
+  something like githubs private email solution, where it provides a generated
+  email address that forwards to something configurable).
 
-fn main() {
-    let config = config::standard();
-
-    let world = World(vec![Entity { x: 0.0, y: 4.0 }, Entity { x: 10.0, y: 20.5 }]);
-
-    let encoded: Vec<u8> = bincode::encode_to_vec(&world, config).unwrap();
-
-    // The length of the vector is encoded as a varint u64, which in this case gets collapsed to a single byte
-    // See the documentation on varint for more info for that.
-    // The 4 floats are encoded in 4 bytes each.
-    assert_eq!(encoded.len(), 1 + 4 * 4);
-
-    let (decoded, len): (World, usize) = bincode::decode_from_slice(&encoded[..], config).unwrap();
-
-    assert_eq!(world, decoded);
-    assert_eq!(len, encoded.len()); // read all bytes
-}
-```
-
-## Specification
-
-Bincode's format is specified in [docs/spec.md](https://github.com/bincode-org/bincode/blob/trunk/docs/spec.md).
-
-## FAQ
-
-### Is Bincode suitable for storage?
-
-The encoding format is stable, provided the same configuration is used.
-This should ensure that later versions can still read data produced by a previous versions of the library if no major version change
-has occurred.
-
-Bincode 1 and 2 are completely compatible if the same configuration is used.
-
-Bincode is invariant over byte-order, making an exchange between different
-architectures possible. It is also rather space efficient, as it stores no
-metadata like struct field names in the output format and writes long streams of
-binary data without needing any potentially size-increasing encoding.
-
-As a result, Bincode is suitable for storing data. Be aware that it does not
-implement any sort of data versioning scheme or file headers, as these
-features are outside the scope of this crate.
-
-### Is Bincode suitable for untrusted inputs?
-
-Bincode attempts to protect against hostile data. There is a maximum size
-configuration available (`Configuration::with_limit`), but not enabled in the
-default configuration. Enabling it causes pre-allocation size to be limited to
-prevent against memory exhaustion attacks.
-
-Deserializing any incoming data will not cause undefined behavior or memory
-issues, assuming that the deserialization code for the struct is safe itself.
-
-Bincode can be used for untrusted inputs in the sense that it will not create a
-security issues in your application, provided the configuration is changed to enable a
-maximum size limit. Malicious inputs will fail upon deserialization.
-
-### What is Bincode's MSRV (minimum supported Rust version)?
-
-Bincode 2.0 has an MSRV of 1.85.0. Any changes to the MSRV are considered a breaking change for semver purposes, except when certain features are enabled. Features affecting MSRV are documented in the crate root.
-
-### Why does bincode not respect `#[repr(u8)]`?
-
-Bincode will encode enum variants as a `u32`. If you're worried about storage size, we can recommend enabling `Configuration::with_variable_int_encoding()`. This option is enabled by default with the `standard` configuration. In this case enum variants will almost always be encoded as a `u8`.
-
-Currently we have not found a compelling case to respect `#[repr(...)]`. You're most likely trying to interop with a format that is similar-but-not-quite-bincode. We only support our own protocol ([spec](https://github.com/bincode-org/bincode/blob/trunk/docs/spec.md)).
-
-If you really want to use bincode to encode/decode a different protocol, consider implementing `Encode` and `Decode` yourself. `bincode-derive` will output the generated implementation in `target/generated/bincode/<name>_Encode.rs` and `target/generated/bincode/<name>_Decode.rs` which should get you started.
+  At the time of migration, bincode was nowhere _near_ ready for another
+  release, and being able to independently update the source code link in the
+  crates.io metadata and provide up to date contact information without having
+  to roll either a special no-code-changes release off of a branch that only
+  changed those things, or roll a questionable intermediate release with the
+  changes, both of which likely would have only raised more concerns from the
+  community, would have significantly decreased the developer burden of
+  completing the migration in a public and notorious fashion.

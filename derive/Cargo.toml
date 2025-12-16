@@ -1,6 +1,6 @@
 [package]
 name = "bincode_derive"
-version = "2.0.1" # remember to update bincode
+version = "3.0.0" # remember to update bincode
 authors = [
     "Zoey Riordan <zoey@dos.cafe>",
     "Victor Koenders <bincode@trangar.com>",
@@ -18,6 +18,3 @@ description = "Implementation of #[derive(Encode, Decode)] for bincode"
 
 [lib]
 proc-macro = true
-
-[dependencies]
-virtue = "0.0.18"
