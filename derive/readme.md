@@ -1,6 +1,6 @@
 # Bincode-derive
 
-The derive crate for bincode. Implements `bincode::Encode` and `bincode::Decode`.
+The derive crate for bincode. Implements `nado_bincode::Encode` and `nado_bincode::Decode`.
 
 This crate is roughly split into 2 parts:
 

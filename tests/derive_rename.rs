@@ -1,12 +1,12 @@
 #![cfg(feature = "derive")]
 
-extern crate bincode as bincode_new;
+extern crate nado_bincode as nado_bincode_new;
 
-// Make sure that the `bincode` crate exists, just symlink it to `core.
-extern crate core as bincode;
+// Make sure that the `nado_bincode` crate exists, just symlink it to `core.
+extern crate core as nado_bincode;
 
-#[derive(bincode_new::Encode)]
-#[bincode(crate = "bincode_new")]
+#[derive(nado_bincode_new::Encode)]
+#[nado_bincode(crate = "nado_bincode_new")]
 #[allow(dead_code)]
 struct DeriveRenameTest {
     a: u32,

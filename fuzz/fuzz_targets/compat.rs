@@ -9,8 +9,8 @@ use std::path::PathBuf;
 use std::time::{Duration, SystemTime};
 
 #[derive(
-    bincode::Decode,
-    bincode::Encode,
+    nado_bincode::Decode,
+    nado_bincode::Encode,
     PartialEq,
     Debug,
     serde::Serialize,
@@ -49,16 +49,16 @@ enum AllTypes {
 }
 
 fuzz_target!(|data: &[u8]| {
-    let config = bincode::config::legacy().with_limit::<1024>();
+    let config = nado_bincode::config::legacy().with_limit::<1024>();
     #[allow(deprecated)]
     let mut configv1 = bincodev1::config();
     configv1.limit(1024);
     let bincode_v1: Result<AllTypes, _> = configv1.deserialize_from(data);
-    let bincode_v2: Result<(AllTypes, _), _> = bincode::decode_from_slice(data, config);
+    let bincode_v2: Result<(AllTypes, _), _> = nado_bincode::decode_from_slice(data, config);
 
     match (&bincode_v1, &bincode_v2) {
         (Err(e), _) if e.to_string() == "the size limit has been reached" => {}
-        (_, Err(bincode::error::DecodeError::LimitExceeded)) => {}
+        (_, Err(nado_bincode::error::DecodeError::LimitExceeded)) => {}
         (Ok(bincode_v1), Ok((bincode_v2, _))) if bincode_v1 != bincode_v2 => {
             println!("Bytes:      {:?}", data);
             println!("Bincode V1: {:?}", bincode_v1);

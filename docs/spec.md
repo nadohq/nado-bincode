@@ -69,7 +69,7 @@ All tuples have no additional bytes, and are encoded in their specified order, e
 
 ```rust
 let tuple = (u32::min_value(), i32::max_value()); // 8 bytes
-let encoded = bincode::encode_to_vec(tuple, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(tuple, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     0,   0,   0,   0,  // 4 bytes for first type:  u32
     255, 255, 255, 127 // 4 bytes for second type: i32
@@ -109,7 +109,7 @@ Enums are encoded with their variant first, followed by optionally the variant f
 Both named and unnamed fields are serialized with their values only, and therefore encode to the same value.
 
 ```rust
-#[derive(bincode::Encode)]
+#[derive(nado_bincode::Encode)]
 pub enum SomeEnum {
     A,
     B(u32),
@@ -117,21 +117,21 @@ pub enum SomeEnum {
 }
 
 // SomeEnum::A
-let encoded = bincode::encode_to_vec(SomeEnum::A, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(SomeEnum::A, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     0, 0, 0, 0, // first variant, A
     // no extra bytes because A has no fields
 ]);
 
 // SomeEnum::B(0)
-let encoded = bincode::encode_to_vec(SomeEnum::B(0), bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(SomeEnum::B(0), nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     1, 0, 0, 0, // second variant, B
     0, 0, 0, 0  // B has 1 unnamed field, which is an u32, so 4 bytes
 ]);
 
 // SomeEnum::C { value: 0u32 }
-let encoded = bincode::encode_to_vec(SomeEnum::C { value: 0u32 }, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(SomeEnum::C { value: 0u32 }, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     2, 0, 0, 0, // third variant, C
     0, 0, 0, 0  // C has 1 named field which is a u32, so 4 bytes
@@ -144,13 +144,13 @@ assert_eq!(encoded.as_slice(), &[
 
 ```rust
 let data: Option<u32> = Some(123);
-let encoded = bincode::encode_to_vec(data, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(data, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     1, 123, 0, 0, 0  // the Some(..) tag is the leading 1
 ]);
 
 let data: Option<u32> = None;
-let encoded = bincode::encode_to_vec(data, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(data, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     0 // the None tag is simply 0
 ]);
@@ -181,7 +181,7 @@ Collections are encoded with their length value first, followed by each entry of
 
 ```rust
 let list = vec![0u8, 1u8, 2u8];
-let encoded = bincode::encode_to_vec(list, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(list, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     3, 0, 0, 0, 0, 0, 0, 0, // length of 3u64
     0, // entry 0
@@ -229,7 +229,7 @@ assert_eq!(encoded.as_slice(), &[
 ```rust
 let str = "Hello 🌍"; // Mixed ASCII and Unicode
 
-let encoded = bincode::encode_to_vec(str, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(str, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     10, 0, 0, 0, 0, 0, 0, 0, // length of the string, 10 bytes
     b'H', b'e', b'l', b'l', b'o', b' ', 0xF0, 0x9F, 0x8C, 0x8D // UTF-8 encoded string
@@ -249,7 +249,7 @@ Note that `&[T]` is encoded as a [Collection](#collections).
 
 ```rust
 let arr: [u8; 5] = [10, 20, 30, 40, 50];
-let encoded = bincode::encode_to_vec(arr, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(arr, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     10, 20, 30, 40, 50, // the bytes
 ]);
@@ -259,7 +259,7 @@ assert_eq!(encoded.as_slice(), &[
 This applies to any type `T` that implements `Encode`/`Decode`
 
 ```rust
-#[derive(bincode::Encode)]
+#[derive(nado_bincode::Encode)]
 struct Foo {
     first: u8,
     second: u8
@@ -276,7 +276,7 @@ let arr: [Foo; 2] = [
     },
 ];
 
-let encoded = bincode::encode_to_vec(&arr, bincode::config::legacy()).unwrap();
+let encoded = nado_bincode::encode_to_vec(&arr, nado_bincode::config::legacy()).unwrap();
 assert_eq!(encoded.as_slice(), &[
     10, 20, // First Foo
     30, 40, // Second Foo

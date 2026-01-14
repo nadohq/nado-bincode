@@ -10,12 +10,12 @@
 //! - [Compat]
 //! - [BorrowCompat]
 //!
-//! For interop with bincode's `derive` feature, you can use the `#[bincode(with_serde)]` attribute on each field that implements serde's traits.
+//! For interop with bincode's `derive` feature, you can use the `#[nado_bincode(with_serde)]` attribute on each field that implements serde's traits.
 //!
 //! ```
 //! # #[cfg(feature = "derive")]
 //! # mod foo {
-//! # use bincode::{Decode, Encode};
+//! # use nado_bincode::{Decode, Encode};
 //! # use serde_derive::{Deserialize, Serialize};
 //! #[derive(Serialize, Deserialize)]
 //! pub struct SerdeType {
@@ -24,15 +24,15 @@
 //!
 //! #[derive(Decode, Encode)]
 //! pub struct StructWithSerde {
-//!     #[bincode(with_serde)]
+//!     #[nado_bincode(with_serde)]
 //!     pub serde: SerdeType,
 //! }
 //!
 //! #[derive(Decode, Encode)]
 //! pub enum EnumWithSerde {
-//!     Unit(#[bincode(with_serde)] SerdeType),
+//!     Unit(#[nado_bincode(with_serde)] SerdeType),
 //!     Struct {
-//!         #[bincode(with_serde)]
+//!         #[nado_bincode(with_serde)]
 //!         serde: SerdeType,
 //!     },
 //! }

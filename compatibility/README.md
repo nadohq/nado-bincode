@@ -1,4 +1,4 @@
-# Bincode compatibility test
+# Nado Bincode compatibility test
 
 Hello! We are working on releasing bincode 2, and we want to make sure that bincode 2 produces the same output as bincode 1.3.
 
@@ -20,12 +20,12 @@ To add a test case for your project, please follow the following steps:
 - [ ] Make sure structs derive the following traits:
   - [ ] `serde::Serialize` and `serde::Deserialize`, like normal
   - [ ] `bincode_2::Encode` and `bincode_2::Decode`, for the bincode 2 encode/decode mechanic
-  - [ ] Because the crate is renamed to `bincode_2`, you also need to add `#[bincode(crate = "bincode_2")]`
+  - [ ] Because the crate is renamed to `bincode_2`, you also need to add `#[nado_bincode(crate = "bincode_2")]`
   - [ ] `Debug, PartialEq`
 
 ```rs
 #[derive(Serialize, Deserialize, bincode_2::Encode, bincode_2::Decode, Debug, PartialEq)]
-#[bincode(crate = "bincode_2")]
+#[nado_bincode(crate = "bincode_2")]
 pub struct YourStruct {
 }
 ```

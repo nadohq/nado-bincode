@@ -1,6 +1,6 @@
 #![cfg(feature = "derive")]
 
-use bincode::{Decode, Encode};
+use nado_bincode::{Decode, Encode};
 
 #[derive(Encode, Decode, Clone)]
 pub struct A;

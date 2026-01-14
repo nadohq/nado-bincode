@@ -1,6 +1,6 @@
 #![cfg(feature = "derive")]
 
-#[derive(bincode::Encode, bincode::Decode)]
+#[derive(nado_bincode::Encode, nado_bincode::Decode)]
 pub struct Eg<D, E> {
     data: (D, E),
 }

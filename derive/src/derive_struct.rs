@@ -167,8 +167,8 @@ impl DeriveStruct {
                     ok_group.group(Delimiter::Brace, |struct_body| {
                         // Fields
                         // {
-                        //      a: bincode::Decode::decode(decoder)?,
-                        //      b: bincode::Decode::decode(decoder)?,
+                        //      a: nado_bincode::Decode::decode(decoder)?,
+                        //      b: nado_bincode::Decode::decode(decoder)?,
                         //      ...
                         // }
                         if let Some(fields) = self.fields.as_ref() {

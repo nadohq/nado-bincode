@@ -5,7 +5,7 @@ mod derive_struct;
 use attribute::ContainerAttributes;
 use virtue::prelude::*;
 
-#[proc_macro_derive(Encode, attributes(bincode))]
+#[proc_macro_derive(Encode, attributes(nado_bincode))]
 pub fn derive_encode(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     derive_encode_inner(input).unwrap_or_else(|e| e.into_token_stream())
 }
@@ -34,7 +34,7 @@ fn derive_encode_inner(input: TokenStream) -> Result<TokenStream> {
         }
     }
 
-    generator.export_to_file("bincode", "Encode");
+    generator.export_to_file("nado_bincode", "Encode");
     generator.finish()
 }
 
@@ -67,7 +67,7 @@ fn derive_decode_inner(input: TokenStream) -> Result<TokenStream> {
         }
     }
 
-    generator.export_to_file("bincode", "Decode");
+    generator.export_to_file("nado_bincode", "Decode");
     generator.finish()
 }
 
@@ -100,6 +100,6 @@ fn derive_borrow_decode_inner(input: TokenStream) -> Result<TokenStream> {
         }
     }
 
-    generator.export_to_file("bincode", "BorrowDecode");
+    generator.export_to_file("nado_bincode", "BorrowDecode");
     generator.finish()
 }

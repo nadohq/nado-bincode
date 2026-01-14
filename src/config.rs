@@ -5,7 +5,7 @@
 //! To use a config, first create a type of [Configuration]. This type will implement trait [Config] for use with bincode.
 //!
 //! ```
-//! let config = bincode::config::standard()
+//! let config = nado_bincode::config::standard()
 //!     // pick one of:
 //!     .with_big_endian()
 //!     .with_little_endian()
