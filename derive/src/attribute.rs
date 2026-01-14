@@ -103,6 +103,7 @@ impl FromAttribute for ContainerAttributes {
 #[derive(Default)]
 pub struct FieldAttributes {
     pub with_serde: bool,
+    pub default: bool,
 }
 
 impl FromAttribute for FieldAttributes {
@@ -116,6 +117,9 @@ impl FromAttribute for FieldAttributes {
             match attribute {
                 ParsedAttribute::Tag(i) if i.to_string() == "with_serde" => {
                     result.with_serde = true;
+                }
+                ParsedAttribute::Tag(i) if i.to_string() == "default" => {
+                    result.default = true;
                 }
                 ParsedAttribute::Tag(i) => {
                     return Err(Error::custom_at("Unknown field attribute", i.span()))
