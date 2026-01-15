@@ -30,11 +30,13 @@ default = ["std", "derive"]
 std = ["alloc", "serde?/std"]
 alloc = ["serde?/alloc"]
 derive = ["nado_bincode_derive"]
+ethers = ["dep:ethers"]
 
 [dependencies]
 nado_bincode_derive = { path = "derive", version = "2.0.1", optional = true, package = "nado_bincode_derive" }
 serde = { version = "1.0", default-features = false, optional = true }
 unty = "0.0.4"
+ethers = { version = "=2.0.14", optional = true }
 
 # Used for tests
 [dev-dependencies]
