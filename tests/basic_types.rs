@@ -308,3 +308,17 @@ fn test_duration_wrapping() {
 
     assert_eq!(result.subsec_nanos(), 294967295);
 }
+
+#[test]
+fn test_ethers_h160() {
+    use ethers::types::H160;
+    use std::str::FromStr;
+
+    let input: H160 = H160::from_str("0x1234567890123456789012345678901234567890").unwrap();
+    let mut buffer = [0u8; 32];
+    let len = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let (output, decoded_len): (H160, usize) =
+        nado_bincode::decode_from_slice(&buffer[..len], nado_bincode::config::standard()).unwrap();
+    assert_eq!(input, output);
+    assert_eq!(decoded_len, 20);
+}
