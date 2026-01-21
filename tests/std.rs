@@ -45,7 +45,8 @@ impl<Context> nado_bincode::Decode<Context> for Foo {
 #[test]
 fn test_std_cursor() {
     let mut cursor = Cursor::<&[u8]>::new(&[5, 10]);
-    let foo: Foo = nado_bincode::decode_from_std_read(&mut cursor, nado_bincode::config::standard()).unwrap();
+    let foo: Foo =
+        nado_bincode::decode_from_std_read(&mut cursor, nado_bincode::config::standard()).unwrap();
 
     assert_eq!(foo.a, 5);
     assert_eq!(foo.b, 10);
@@ -65,7 +66,8 @@ fn test_std_file() {
     assert_eq!(bytes_written, 2);
     file.seek(SeekFrom::Start(0)).unwrap();
 
-    let foo: Foo = nado_bincode::decode_from_std_read(&mut file, nado_bincode::config::standard()).unwrap();
+    let foo: Foo =
+        nado_bincode::decode_from_std_read(&mut file, nado_bincode::config::standard()).unwrap();
 
     assert_eq!(foo.a, 30);
     assert_eq!(foo.b, 50);

@@ -1,10 +1,10 @@
 mod utils;
 
-use nado_bincode::error::DecodeError;
 use core::cell::{Cell, RefCell};
 use core::cmp::Reverse;
 use core::ops::Bound;
 use core::time::Duration;
+use nado_bincode::error::DecodeError;
 use std::num::*;
 use utils::{the_same, the_same_with_comparer};
 
@@ -153,8 +153,9 @@ fn test_refcell_already_borrowed() {
     let _mutable_guard = cell.borrow_mut();
     // now try to encode it
     let mut slice = [0u8; 10];
-    let result = nado_bincode::encode_into_slice(&cell, &mut slice, nado_bincode::config::standard())
-        .expect_err("Encoding a borrowed refcell should fail");
+    let result =
+        nado_bincode::encode_into_slice(&cell, &mut slice, nado_bincode::config::standard())
+            .expect_err("Encoding a borrowed refcell should fail");
 
     match result {
         nado_bincode::error::EncodeError::RefCellAlreadyBorrowed { .. } => {} // ok
@@ -170,7 +171,8 @@ fn test_slice() {
     assert_eq!(&buffer[..8], &[7, 1, 2, 3, 4, 5, 6, 7]);
 
     let (output, len): (&[u8], usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..8], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..8], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, 8);
 }
@@ -179,21 +181,25 @@ fn test_slice() {
 fn test_option_slice() {
     let mut buffer = [0u8; 32];
     let input: Option<&[u8]> = Some(&[1, 2, 3, 4, 5, 6, 7]);
-    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard())
+        .unwrap();
     assert_eq!(&buffer[..n], &[1, 7, 1, 2, 3, 4, 5, 6, 7]);
 
     let (output, len): (Option<&[u8]>, usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, n);
 
     let mut buffer = [0u8; 32];
     let input: Option<&[u8]> = None;
-    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard())
+        .unwrap();
     assert_eq!(&buffer[..n], &[0]);
 
     let (output, len): (Option<&[u8]>, usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, n);
 }
@@ -209,7 +215,8 @@ fn test_str() {
     );
 
     let (output, len): (&str, usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..12], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..12], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, 12);
 }
@@ -218,24 +225,28 @@ fn test_str() {
 fn test_option_str() {
     let mut buffer = [0u8; 32];
     let input: Option<&str> = Some("Hello world");
-    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard())
+        .unwrap();
     assert_eq!(
         &buffer[..n],
         &[1, 11, 72, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100]
     );
 
     let (output, len): (Option<&str>, usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, n);
 
     let mut buffer = [0u8; 32];
     let input: Option<&str> = None;
-    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let n = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard())
+        .unwrap();
     assert_eq!(&buffer[..n], &[0]);
 
     let (output, len): (Option<&str>, usize) =
-        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&buffer[..n], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(input, output);
     assert_eq!(len, n);
 }
@@ -261,7 +272,8 @@ fn test_array() {
     assert_eq!(len, 1);
     assert_eq!(&buffer[..1], &[1]);
 
-    let (output, len): ([u8; 1], usize) = nado_bincode::decode_from_slice(&buffer[..9], config).unwrap();
+    let (output, len): ([u8; 1], usize) =
+        nado_bincode::decode_from_slice(&buffer[..9], config).unwrap();
     assert_eq!(len, 1);
     assert_eq!(input, output);
 }
@@ -316,7 +328,8 @@ fn test_ethers_h160() {
 
     let input: H160 = H160::from_str("0x1234567890123456789012345678901234567890").unwrap();
     let mut buffer = [0u8; 32];
-    let len = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard()).unwrap();
+    let len = nado_bincode::encode_into_slice(input, &mut buffer, nado_bincode::config::standard())
+        .unwrap();
     let (output, decoded_len): (H160, usize) =
         nado_bincode::decode_from_slice(&buffer[..len], nado_bincode::config::standard()).unwrap();
     assert_eq!(input, output);

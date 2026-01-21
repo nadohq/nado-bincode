@@ -15,7 +15,8 @@ where
         &buffer[..len],
         core::any::type_name::<C>()
     );
-    let (decoded, decoded_len): (V, usize) = nado_bincode::decode_from_slice(&buffer, config).unwrap();
+    let (decoded, decoded_len): (V, usize) =
+        nado_bincode::decode_from_slice(&buffer, config).unwrap();
 
     assert!(
         cmp(element, &decoded),
@@ -150,7 +151,8 @@ impl<T> TheSameTrait for T where
 #[cfg(not(feature = "serde"))]
 pub trait TheSameTrait: nado_bincode::Encode + nado_bincode::Decode<()> + Debug + 'static {}
 #[cfg(not(feature = "serde"))]
-impl<T> TheSameTrait for T where T: nado_bincode::Encode + nado_bincode::Decode<()> + Debug + 'static {}
+impl<T> TheSameTrait for T where T: nado_bincode::Encode + nado_bincode::Decode<()> + Debug + 'static
+{}
 
 #[allow(dead_code)] // This is not used in every test
 pub fn the_same<V: TheSameTrait + PartialEq>(element: V) {

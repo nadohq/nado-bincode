@@ -1,7 +1,7 @@
 // https://github.com/bincode-org/bincode/issues/618
 
-use nado_bincode::{Decode, Encode};
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use nado_bincode::{Decode, Encode};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Default, Encode, Decode)]
@@ -63,8 +63,11 @@ fn index_item_decode(c: &mut Criterion) {
 
     c.bench_function("bench v2 decode (legacy)", |b| {
         b.iter(|| {
-            let _: (Vec<MyStruct>, _) =
-                black_box(nado_bincode::decode_from_slice(black_box(&encodedv1), config)).unwrap();
+            let _: (Vec<MyStruct>, _) = black_box(nado_bincode::decode_from_slice(
+                black_box(&encodedv1),
+                config,
+            ))
+            .unwrap();
         });
     });
 }

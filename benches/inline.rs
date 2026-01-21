@@ -1,9 +1,10 @@
-use nado_bincode::config;
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use nado_bincode::config;
 
 fn inline_decoder_claim_bytes_read(c: &mut Criterion) {
     let config = config::standard().with_limit::<100000>();
-    let slice = nado_bincode::encode_to_vec(vec![String::from("Hello world"); 1000], config).unwrap();
+    let slice =
+        nado_bincode::encode_to_vec(vec![String::from("Hello world"); 1000], config).unwrap();
 
     c.bench_function("inline_decoder_claim_bytes_read", |b| {
         b.iter(|| {

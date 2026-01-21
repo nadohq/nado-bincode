@@ -109,59 +109,6 @@ impl DeriveStruct {
                     }
                 }
 
-                if let Some(fields) = self.fields.as_ref() {
-                    for field in fields.names() {
-                        let attributes = field.attributes().get_attribute::<FieldAttributes>()?.unwrap_or_default();
-                        
-                        macro_rules! skip_unexpected_end_on_default_tag {
-                            ($fn_body:expr, $field:expr, $crate_name:expr, $is_default:expr) => {
-                                if $is_default {
-                                    // If this field has 'default' tag, when getting UnexpectedEnd,
-                                    // ignore and set it to default value.
-                                    $fn_body.push_parsed(format!(
-                                        "let _{0} = match _{0} {{
-                                            core::result::Result::Ok(val) => val,
-                                            core::result::Result::Err({1}::error::DecodeError::UnexpectedEnd {{ .. }}) => {{
-                                                core::default::Default::default()
-                                            }},
-                                            core::result::Result::Err(e) => {{
-                                                return core::result::Result::Err(e);
-                                            }}
-                                        }};",
-                                        $field,
-                                        $crate_name
-                                    ))?;
-                                } else {
-                                    $fn_body.push_parsed(format!("let _{0} = _{0}?;", $field))?;
-                                }
-                            };
-                        }
-
-                        if attributes.with_serde {
-                            fn_body
-                                .push_parsed(format!(
-                                    "let _{1} = (<{0}::serde::Compat<_> as {0}::Decode::<{2}>>::decode(decoder)?).0;",
-                                    crate_name,
-                                    field,
-                                    decode_context,
-                                ))?;
-                            if attributes.default {
-                                panic!("default fields are not supported for serde types");
-                            }
-                        } else {
-                            fn_body
-                                .push_parsed(format!(
-                                    "let _{1} = {0}::Decode::decode(decoder);",
-                                    crate_name,
-                                    field
-                                ))?;
-                            skip_unexpected_end_on_default_tag!(fn_body, field, crate_name, attributes.default);
-                        }
-
-                        // fn_body.push_parsed(format!("let _{0} = _{0}?;", field))?;
-                    }
-                }
-
                 // Ok(Self {
                 fn_body.push_parsed("core::result::Result::Ok")?;
                 fn_body.group(Delimiter::Parenthesis, |ok_group| {
@@ -177,6 +124,9 @@ impl DeriveStruct {
                             for field in fields.names() {
                                 let attributes = field.attributes().get_attribute::<FieldAttributes>()?.unwrap_or_default();
                                 if attributes.with_serde {
+                                    if attributes.default {
+                                        panic!("default fields are not supported for serde types");
+                                    }
                                     struct_body
                                         .push_parsed(format!(
                                             "{1}: (<{0}::serde::Compat<_> as {0}::Decode::<{2}>>::decode(decoder)?).0,",
@@ -185,11 +135,30 @@ impl DeriveStruct {
                                             decode_context,
                                         ))?;
                                 } else {
-                                    struct_body
-                                        .push_parsed(format!(
-                                            "{0}: _{0},",
-                                            field
-                                        ))?;
+                                    if attributes.default {
+                                        struct_body
+                                            .push_parsed(format!(
+                                                "{1}: match {0}::Decode::decode(decoder) {{
+                                                    core::result::Result::Ok(val) => Ok(val),
+                                                    core::result::Result::Err({0}::error::DecodeError::UnexpectedEnd {{ .. }}) => {{
+                                                        Ok(core::default::Default::default())
+                                                    }},
+                                                    core::result::Result::Err(e) => {{
+                                                        return core::result::Result::Err(e);
+                                                    }}
+                                                }}?,",
+                                                crate_name,
+                                                field
+                                            ))?;
+                                    } else {
+                                        struct_body
+                                            .push_parsed(format!(
+                                                "{1}: {0}::Decode::decode(decoder)?,",
+                                                crate_name,
+                                                field
+                                            ))?;
+
+                                    }
                                 }
                             }
                         }

@@ -74,17 +74,23 @@ fn test_serialize_deserialize_borrowed_data() {
     ];
 
     let mut result = [0u8; 20];
-    let len = nado_bincode::serde::encode_into_slice(&input, &mut result, nado_bincode::config::standard())
-        .unwrap();
+    let len = nado_bincode::serde::encode_into_slice(
+        &input,
+        &mut result,
+        nado_bincode::config::standard(),
+    )
+    .unwrap();
     let result = &result[..len];
     assert_eq!(result, expected);
 
-    let result = nado_bincode::serde::encode_to_vec(&input, nado_bincode::config::standard()).unwrap();
+    let result =
+        nado_bincode::serde::encode_to_vec(&input, nado_bincode::config::standard()).unwrap();
 
     assert_eq!(result, expected);
 
     let (output, len): (SerdeWithBorrowedData, usize) =
-        nado_bincode::serde::borrow_decode_from_slice(&result, nado_bincode::config::standard()).unwrap();
+        nado_bincode::serde::borrow_decode_from_slice(&result, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(
         SerdeWithBorrowedData {
             b: 0, // remember: b is skipped
@@ -120,12 +126,17 @@ fn test_serialize_deserialize_owned_data() {
     ];
 
     let mut result = [0u8; 20];
-    let len = nado_bincode::serde::encode_into_slice(&input, &mut result, nado_bincode::config::standard())
-        .unwrap();
+    let len = nado_bincode::serde::encode_into_slice(
+        &input,
+        &mut result,
+        nado_bincode::config::standard(),
+    )
+    .unwrap();
     let result = &result[..len];
     assert_eq!(result, expected);
 
-    let result = nado_bincode::serde::encode_to_vec(&input, nado_bincode::config::standard()).unwrap();
+    let result =
+        nado_bincode::serde::encode_to_vec(&input, nado_bincode::config::standard()).unwrap();
 
     assert_eq!(result, expected);
 
@@ -176,8 +187,12 @@ mod derive {
             T: nado_bincode::Encode + nado_bincode::Decode<()> + PartialEq + core::fmt::Debug,
         {
             let mut slice = [0u8; 100];
-            let len = nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard())
-                .unwrap();
+            let len = nado_bincode::encode_into_slice(
+                &start,
+                &mut slice,
+                nado_bincode::config::standard(),
+            )
+            .unwrap();
             assert_eq!(len, expected_len);
             let slice = &slice[..len];
             let (result, len): (T, usize) =

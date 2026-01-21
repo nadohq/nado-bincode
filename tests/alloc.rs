@@ -43,7 +43,8 @@ nado_bincode::impl_borrow_decode!(Foo);
 
 #[test]
 fn test_vec() {
-    let vec = nado_bincode::encode_to_vec(Foo { a: 5, b: 10 }, nado_bincode::config::standard()).unwrap();
+    let vec =
+        nado_bincode::encode_to_vec(Foo { a: 5, b: 10 }, nado_bincode::config::standard()).unwrap();
     assert_eq!(vec, &[5, 10]);
 
     let (foo, len): (Foo, usize) =
@@ -192,6 +193,8 @@ fn test_arc_str() {
     };
     let slice = &target[..len];
 
-    let decoded: Arc<str> = nado_bincode::borrow_decode_from_slice(slice, config).unwrap().0;
+    let decoded: Arc<str> = nado_bincode::borrow_decode_from_slice(slice, config)
+        .unwrap()
+        .0;
     assert_eq!(decoded, start);
 }

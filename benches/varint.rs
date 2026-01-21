@@ -1,5 +1,5 @@
-use nado_bincode::config;
 use criterion::{criterion_group, criterion_main, Criterion};
+use nado_bincode::config;
 use rand::distributions::Distribution;
 
 fn slice_varint_u8(c: &mut Criterion) {

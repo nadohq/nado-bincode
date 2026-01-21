@@ -18,7 +18,8 @@ fn test_encode() {
     };
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 3);
     assert_eq!(&slice[..bytes_written], &[10, 10, 20]);
 }
@@ -89,10 +90,12 @@ fn test_encode_decode_str() {
     };
     let mut slice = [0u8; 100];
 
-    let len = nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard()).unwrap();
+    let len = nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard())
+        .unwrap();
     assert_eq!(len, 21);
     let (end, len): (Test3, usize) =
-        nado_bincode::borrow_decode_from_slice(&slice[..len], nado_bincode::config::standard()).unwrap();
+        nado_bincode::borrow_decode_from_slice(&slice[..len], nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(end, start);
     assert_eq!(len, 21);
 }
@@ -105,7 +108,8 @@ fn test_encode_tuple() {
     let start = TestTupleStruct(5, 10, 1024);
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 5);
     assert_eq!(&slice[..bytes_written], &[5, 10, 251, 0, 4]);
 }
@@ -131,7 +135,8 @@ fn test_encode_enum_struct_variant() {
     let start = TestEnum::Bar { name: 5u32 };
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 2);
     assert_eq!(&slice[..bytes_written], &[1, 5]);
 }
@@ -161,7 +166,8 @@ fn test_encode_enum_unit_variant() {
     let start = TestEnum::Foo;
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 1);
     assert_eq!(&slice[..bytes_written], &[0]);
 }
@@ -171,7 +177,8 @@ fn test_encode_enum_tuple_variant() {
     let start = TestEnum::Baz(5, 10, 1024);
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 6);
     assert_eq!(&slice[..bytes_written], &[2, 5, 10, 251, 0, 4]);
 }
@@ -198,7 +205,8 @@ fn test_encode_borrowed_enum_struct_variant() {
     let start = TestEnum2::Bar { name: "foo" };
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 5);
     assert_eq!(&slice[..bytes_written], &[1, 3, 102, 111, 111]);
 }
@@ -228,7 +236,8 @@ fn test_encode_borrowed_enum_unit_variant() {
     let start = TestEnum2::Foo;
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 1);
     assert_eq!(&slice[..bytes_written], &[0]);
 }
@@ -238,7 +247,8 @@ fn test_encode_borrowed_enum_tuple_variant() {
     let start = TestEnum2::Baz(5, 10, 1024);
     let mut slice = [0u8; 1024];
     let bytes_written =
-        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(bytes_written, 6);
     assert_eq!(&slice[..bytes_written], &[2, 5, 10, 251, 0, 4]);
 }
@@ -267,7 +277,8 @@ fn test_c_style_enum() {
     fn ser(e: CStyleEnum) -> u8 {
         let mut slice = [0u8; 10];
         let bytes_written =
-            nado_bincode::encode_into_slice(e, &mut slice, nado_bincode::config::standard()).unwrap();
+            nado_bincode::encode_into_slice(e, &mut slice, nado_bincode::config::standard())
+                .unwrap();
         assert_eq!(bytes_written, 1);
         slice[0]
     }
@@ -279,7 +290,10 @@ fn test_c_style_enum() {
     assert_eq!(ser(CStyleEnum::E), 4);
 
     fn assert_de_successfully(num: u8, expected: CStyleEnum) {
-        match nado_bincode::decode_from_slice::<CStyleEnum, _>(&[num], nado_bincode::config::standard()) {
+        match nado_bincode::decode_from_slice::<CStyleEnum, _>(
+            &[num],
+            nado_bincode::config::standard(),
+        ) {
             Ok((result, len)) => {
                 assert_eq!(len, 1);
                 assert_eq!(result, expected)
@@ -289,7 +303,10 @@ fn test_c_style_enum() {
     }
 
     fn assert_de_fails(num: u8) {
-        match nado_bincode::decode_from_slice::<CStyleEnum, _>(&[num], nado_bincode::config::standard()) {
+        match nado_bincode::decode_from_slice::<CStyleEnum, _>(
+            &[num],
+            nado_bincode::config::standard(),
+        ) {
             Ok(_) => {
                 panic!("Expected to not be able to decode CStyleEnum index {num}, but it succeeded")
             }
@@ -322,8 +339,12 @@ macro_newtype!(MacroNewType);
 fn test_macro_newtype() {
     for val in [0, 100, usize::MAX] {
         let mut usize_slice = [0u8; 10];
-        let usize_len =
-            nado_bincode::encode_into_slice(val, &mut usize_slice, nado_bincode::config::standard()).unwrap();
+        let usize_len = nado_bincode::encode_into_slice(
+            val,
+            &mut usize_slice,
+            nado_bincode::config::standard(),
+        )
+        .unwrap();
 
         let mut newtype_slice = [0u8; 10];
         let newtype_len = nado_bincode::encode_into_slice(
@@ -374,7 +395,8 @@ fn test_enum_with_generics_roundtrip() {
     let start = TestWithGeneric::Bar(1234);
     let mut slice = [0u8; 10];
     let bytes_written =
-        nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(
         &slice[..bytes_written],
         &[
@@ -393,7 +415,8 @@ fn test_enum_with_generics_roundtrip() {
     let start = TestWithGeneric::<()>::Foo;
     let mut slice = [0u8; 10];
     let bytes_written =
-        nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard()).unwrap();
+        nado_bincode::encode_into_slice(&start, &mut slice, nado_bincode::config::standard())
+            .unwrap();
     assert_eq!(&slice[..bytes_written], &[0]);
 
     let decoded: TestWithGeneric<()> =
@@ -458,7 +481,9 @@ mod zoxide {
         let config = nado_bincode::config::standard();
 
         let slice = nado_bincode::encode_to_vec(dirs, config).unwrap();
-        let decoded: Vec<Dir> = nado_bincode::borrow_decode_from_slice(&slice, config).unwrap().0;
+        let decoded: Vec<Dir> = nado_bincode::borrow_decode_from_slice(&slice, config)
+            .unwrap()
+            .0;
 
         assert_eq!(decoded.len(), 2);
         assert!(matches!(decoded[0].path, Cow::Borrowed("Foo")));
