@@ -16,6 +16,3 @@ pub use self::derive::*;
 #[cfg(feature = "serde")]
 #[cfg_attr(docsrs, doc(cfg(feature = "serde")))]
 pub mod serde;
-
-mod impl_ethers;
-pub use self::impl_ethers::*;

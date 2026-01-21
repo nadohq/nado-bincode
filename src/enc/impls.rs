@@ -489,3 +489,12 @@ where
         T::encode(self, encoder)
     }
 }
+
+// Implementations for types from the `ethers` crate.
+impl Encode for ethers::types::H160 {
+    fn encode<E: Encoder>(&self, encoder: &mut E) -> Result<(), EncodeError> {
+        // H160 is a tuple struct containing [u8; 20]
+        // We encode it as a byte array
+        self.0.encode(encoder)
+    }
+}
