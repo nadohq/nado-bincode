@@ -140,12 +140,14 @@ impl DeriveStruct {
                         if attributes.with_serde {
                             fn_body
                                 .push_parsed(format!(
-                                    "let _{1} = <{0}::serde::Compat<_> as {0}::Decode::<{2}>>::decode(decoder);",
+                                    "let _{1} = (<{0}::serde::Compat<_> as {0}::Decode::<{2}>>::decode(decoder)?).0;",
                                     crate_name,
                                     field,
                                     decode_context,
                                 ))?;
-                            skip_unexpected_end_on_default_tag!(fn_body, field, crate_name, attributes.default);
+                            if attributes.default {
+                                panic!("default fields are not supported for serde types");
+                            }
                         } else {
                             fn_body
                                 .push_parsed(format!(
