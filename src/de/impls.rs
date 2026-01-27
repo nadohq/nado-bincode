@@ -796,13 +796,3 @@ const UTF8_CHAR_WIDTH: [u8; 256] = [
 const fn utf8_char_width(b: u8) -> usize {
     UTF8_CHAR_WIDTH[b as usize] as usize
 }
-
-// Implementations for types from the `ethers` crate.
-impl<Context> Decode<Context> for ethers::types::H160 {
-    fn decode<D: Decoder<Context = Context>>(decoder: &mut D) -> Result<Self, DecodeError> {
-        // Decode the inner [u8; 20] array and wrap it in H160
-        let bytes: [u8; 20] = Decode::decode(decoder)?;
-        Ok(ethers::types::H160(bytes))
-    }
-}
-impl_borrow_decode!(ethers::types::H160);

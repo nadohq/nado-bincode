@@ -38,7 +38,7 @@ fn derive_encode_inner(input: TokenStream) -> Result<TokenStream> {
     generator.finish()
 }
 
-#[proc_macro_derive(Decode, attributes(bincode))]
+#[proc_macro_derive(Decode, attributes(nado_bincode))]
 pub fn derive_decode(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     derive_decode_inner(input).unwrap_or_else(|e| e.into_token_stream())
 }
@@ -71,7 +71,7 @@ fn derive_decode_inner(input: TokenStream) -> Result<TokenStream> {
     generator.finish()
 }
 
-#[proc_macro_derive(BorrowDecode, attributes(bincode))]
+#[proc_macro_derive(BorrowDecode, attributes(nado_bincode))]
 pub fn derive_borrow_decode(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     derive_borrow_decode_inner(input).unwrap_or_else(|e| e.into_token_stream())
 }
